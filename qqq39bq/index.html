@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Mailbox</title>
+<style>:root{--bg:#f2f2f7;--card:#fff;--txt:#111;--mut:#6c6c70;--acc:#0a84ff;--bar:#c7c7cc;--line:#e5e5ea}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--txt:#f2f2f7;--mut:#98989f;--acc:#0a84ff;--bar:#48484a;--line:#2c2c2e}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);
+font:16px/1.4 system-ui,-apple-system,BlinkMacSystemFont,&#34;SF Pro Text&#34;,&#34;Segoe UI&#34;,Roboto,&#34;Helvetica Neue&#34;,Arial,sans-serif}
+.seite{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.kopf{padding:18px 4px 10px}
+.kopf small{display:block;color:var(--mut);font-size:13px;letter-spacing:.02em}
+.kopf h1{margin:2px 0 0;font-size:30px;font-weight:700;letter-spacing:-.02em}
+.karte{background:var(--card);border-radius:20px;padding:20px 18px 18px;margin-top:8px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.absender{display:flex;align-items:center;gap:14px}
+.avatar{flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(#a5a5ad,#85858c);color:#fff;display:grid;place-items:center}
+.avatar svg{width:30px;height:30px;fill:#fff}
+.name{font-size:19px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.nummer{color:var(--mut);font-size:14px}
+.neu{display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-size:13px;font-weight:600;margin-top:14px}
+.neu::before{content:&#34;&#34;;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.zeit{color:var(--mut);font-size:14px;margin-top:2px}
+.wave{display:flex;align-items:center;gap:2px;height:64px;margin:20px 0 6px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.wave i{flex:1;min-width:2px;border-radius:2px;background:var(--bar);transition:background .15s}
+.wave i.an{background:var(--acc)}
+.zeiten{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.steuerung{display:flex;justify-content:center;align-items:center;margin:14px 0 4px}
+.play{width:76px;height:76px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(10,132,255,.35);transition:transform .1s}
+.play:active{transform:scale(.94)}
+.play:focus-visible{outline:3px solid var(--txt);outline-offset:3px}
+.play svg{width:34px;height:34px;fill:#fff}
+.play .ico-pause{display:none}.spielt .play .ico-play{display:none}.spielt .play .ico-pause{display:block}
+.hinweis{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mut);font-size:13px;margin-top:16px;text-align:center}
+.hinweis svg{width:18px;height:18px;fill:var(--mut);flex:none}
+.fehler{color:#d70015;font-size:13px;text-align:center;margin-top:10px;display:none}
+.leer{margin:auto;color:var(--mut);font-size:15px;text-align:center;padding:40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="seite" id="seite" data-seed="qqq39bq">
+  <header class="kopf"><small>Mailbox</small><h1>Sprachnachricht</h1></header>
+  <section class="karte">
+    <div class="absender">
+      <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5Z"/></svg></div>
+      <div>
+        <div class="name">Jonas Reitmayr</div>
+        
+      </div>
+    </div>
+    <div class="neu">Neue Sprachnachricht</div>
+    <div class="zeit">So, 13.12., 11:10 Uhr</div>
+
+    <div class="wave" id="wave" role="slider" aria-label="Wiedergabeposition" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
+    <div class="zeiten"><span id="pos">0:00</span><span id="rest">-0:46</span></div>
+
+    <div class="steuerung" id="steuerung">
+      <button class="play" id="play" type="button" aria-label="Abspielen">
+        <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+        <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></svg>
+      </button>
+    </div>
+    <div class="fehler" id="fehler">Die Nachricht konnte nicht abgespielt werden. Bitte Seite neu laden.</div>
+    <div class="hinweis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg><span>Ton an, Klingelschalter am Handy auf „laut“ stellen.</span></div>
+  </section>
+  <audio id="audio" src="iazrqxrrjs.mp3" preload="metadata" playsinline></audio>
+</main>
+<script>
+(function(){
+  var a=document.getElementById('audio'),seite=document.getElementById('seite'),btn=document.getElementById('play'),
+      wave=document.getElementById('wave'),pos=document.getElementById('pos'),rest=document.getElementById('rest'),
+      fe=document.getElementById('fehler'),N=48,bars=[];
+  var s=0,seed=seite.getAttribute('data-seed')||'x';for(var i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt(i))>>>0;
+  function rnd(){s=(s*1664525+1013904223)>>>0;return s/4294967296;}
+  for(var i=0;i<N;i++){var b=document.createElement('i'),e=Math.sin(i/N*Math.PI),h=.18+.82*(.35*e+.65*rnd()*(.4+.6*e));b.style.height=Math.round(h*100)+'%';wave.appendChild(b);bars.push(b);}
+  function fmt(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+('0'+t%60).slice(-2);}
+  var gesamt=46.34;
+  function dur(){return isFinite(a.duration)&&a.duration>0?a.duration:gesamt;}
+  function zeige(){var d=dur(),p=a.currentTime/d,n=Math.round(p*N);
+    for(var i=0;i<N;i++)bars[i].className=i<n?'an':'';
+    pos.textContent=fmt(a.currentTime);rest.textContent='-'+fmt(d-a.currentTime);
+    wave.setAttribute('aria-valuenow',Math.round(p*100));}
+  function toggle(){if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){fe.style.display='block';});}else a.pause();}
+  btn.addEventListener('click',toggle);
+  a.addEventListener('play',function(){seite.classList.add('spielt');btn.setAttribute('aria-label','Pause');});
+  a.addEventListener('pause',function(){seite.classList.remove('spielt');btn.setAttribute('aria-label','Abspielen');});
+  a.addEventListener('ended',function(){seite.classList.remove('spielt');a.currentTime=0;zeige();});
+  a.addEventListener('timeupdate',zeige);a.addEventListener('loadedmetadata',zeige);
+  a.addEventListener('error',function(){fe.style.display='block';});
+  function seek(x){var r=wave.getBoundingClientRect(),f=Math.min(1,Math.max(0,(x-r.left)/r.width));a.currentTime=f*dur();zeige();}
+  var zieht=false;
+  wave.addEventListener('pointerdown',function(e){zieht=true;wave.setPointerCapture(e.pointerId);seek(e.clientX);});
+  wave.addEventListener('pointermove',function(e){if(zieht)seek(e.clientX);});
+  wave.addEventListener('pointerup',function(){zieht=false;});wave.addEventListener('pointercancel',function(){zieht=false;});
+  wave.addEventListener('keydown',function(e){if(e.key==='ArrowRight')a.currentTime=Math.min(dur(),a.currentTime+5);else if(e.key==='ArrowLeft')a.currentTime=Math.max(0,a.currentTime-5);else return;e.preventDefault();});
+  zeige();
+})();
+</script>
+</body>
+</html>
